@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campuseats.business.community.mapper.CeCommunityPostMapper">
+
+    <resultMap id="BaseResultMap" type="com.campuseats.business.community.domain.CeCommunityPost">
+        <id column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="content" property="content"/>
+        <result column="images" property="images"/>
+        <result column="view_count" property="viewCount"/>
+        <result column="like_count" property="likeCount"/>
+        <result column="status" property="status"/>
+        <result column="del_flag" property="delFlag"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="user_nickname" property="userNickname"/>
+        <result column="user_avatar" property="userAvatar"/>
+        <result column="comment_count" property="commentCount"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, user_id, content, images, view_count, like_count, status, del_flag, create_time, update_time
+    </sql>
+
+    <select id="selectFeed" resultMap="BaseResultMap">
+        SELECT p.*, u.nick_name AS user_nickname, u.avatar AS user_avatar,
+               (SELECT COUNT(*) FROM ce_comment c WHERE c.post_id = p.id AND c.del_flag = '0') AS comment_count
+        FROM ce_community_post p
+        LEFT JOIN ce_user u ON p.user_id = u.id
+        WHERE p.status = 'PUBLISHED' AND p.del_flag = '0'
+        ORDER BY p.create_time DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="selectFeedHot" resultMap="BaseResultMap">
+        SELECT p.*, u.nick_name AS user_nickname, u.avatar AS user_avatar,
+               (SELECT COUNT(*) FROM ce_comment c WHERE c.post_id = p.id AND c.del_flag = '0') AS comment_count,
+               (p.like_count * 2
+                + (SELECT COUNT(*) FROM ce_comment c WHERE c.post_id = p.id AND c.del_flag = '0') * 3
+                + p.view_count * 0.1
+                - TIMESTAMPDIFF(HOUR, p.create_time, NOW()) * 0.5
+               ) AS hot_score
+        FROM ce_community_post p
+        LEFT JOIN ce_user u ON p.user_id = u.id
+        WHERE p.status = 'PUBLISHED' AND p.del_flag = '0'
+        ORDER BY hot_score DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+</mapper>

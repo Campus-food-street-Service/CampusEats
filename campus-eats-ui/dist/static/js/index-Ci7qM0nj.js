@@ -1,0 +1,1 @@
+import{_ as s,e as a,o as r,c as l,f as c,h as n,i as o}from"./index-FvJh10ec.js";const d={},_={class:"app-container"};function p(i,e){const t=a("el-card");return r(),l("div",_,[c(t,null,{header:n(()=>[...e[0]||(e[0]=[o("span",null,"分类管理",-1)])]),default:n(()=>[e[1]||(e[1]=o("p",null,"分类管理页面 - 占位",-1))]),_:1})])}const u=s(d,[["render",p]]);export{u as default};

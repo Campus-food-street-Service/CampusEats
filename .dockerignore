@@ -1,0 +1,37 @@
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Reports
+.bridge-report.json
+
+# Node
+**/node_modules
+**/dist
+**/.vite
+
+# Java
+**/target
+!ruoyi-admin/target/ruoyi-admin.jar
+**/.mvn
+
+# IDE
+.idea
+.vscode
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+docker-compose.override.yml
+
+# Logs
+*.log
+logs/
+
+# Temp
+tmp/
+temp/

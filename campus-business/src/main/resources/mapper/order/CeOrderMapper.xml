@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campuseats.business.order.mapper.CeOrderMapper">
+
+    <update id="completeDeliveredOrder">
+        UPDATE ce_order
+        SET order_status = 'COMPLETED',
+            complete_time = NOW(),
+            update_time = NOW()
+        WHERE order_id = #{orderId}
+          AND order_status = 'DELIVERED'
+          AND del_flag = '0'
+        <if test="userId != null">
+          AND user_id = #{userId}
+        </if>
+    </update>
+
+    <select id="selectDeliveredOrderIdsBefore" resultType="java.lang.Long">
+        SELECT order_id
+        FROM ce_order
+        WHERE order_status = 'DELIVERED'
+          AND delivered_time IS NOT NULL
+          AND delivered_time &lt;= #{cutoffTime}
+          AND del_flag = '0'
+    </select>
+
+</mapper>

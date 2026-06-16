@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campuseats.business.student.mapper.CeStudentMapper">
+
+    <select id="selectByOpenId" resultType="com.campuseats.business.student.domain.CeStudent">
+        SELECT student_id, user_id, open_id, phone, student_name, student_no,
+               status, del_flag, create_by, create_time, update_by, update_time, remark
+        FROM ce_student
+        WHERE open_id = #{openId} AND del_flag = '0'
+        LIMIT 1
+    </select>
+
+    <select id="selectByPhone" resultType="com.campuseats.business.student.domain.CeStudent">
+        SELECT student_id, user_id, open_id, phone, student_name, student_no,
+               status, del_flag, create_by, create_time, update_by, update_time, remark
+        FROM ce_student
+        WHERE phone = #{phone} AND del_flag = '0'
+        LIMIT 1
+    </select>
+
+</mapper>

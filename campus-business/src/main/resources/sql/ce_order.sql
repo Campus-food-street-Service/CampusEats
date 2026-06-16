@@ -1,0 +1,26 @@
+-- 订单表
+CREATE TABLE IF NOT EXISTS `ce_order` (
+    `order_id`      BIGINT         NOT NULL AUTO_INCREMENT COMMENT '订单ID',
+    `order_no`      VARCHAR(64)    DEFAULT NULL COMMENT '订单编号',
+    `user_id`       BIGINT         DEFAULT NULL COMMENT '学生用户ID',
+    `merchant_id`   BIGINT         DEFAULT NULL COMMENT '商家ID',
+    `total_amount`  DECIMAL(10,2)  DEFAULT 0.00 COMMENT '订单总金额',
+    `actual_amount` DECIMAL(10,2)  DEFAULT 0.00 COMMENT '实付金额',
+    `order_status`  VARCHAR(20)    DEFAULT 'CREATED' COMMENT '订单状态',
+    `pay_status`    VARCHAR(20)    DEFAULT 'UNPAID' COMMENT '支付状态',
+    `refund_status` VARCHAR(20)    DEFAULT 'NONE' COMMENT '退款状态',
+    `pay_method`    VARCHAR(20)    DEFAULT NULL COMMENT '支付方式',
+    `trade_no`      VARCHAR(128)   DEFAULT NULL COMMENT '第三方支付交易号',
+    `reject_reason` VARCHAR(500)   DEFAULT NULL COMMENT '拒单/退款原因',
+    `del_flag`      CHAR(1)        DEFAULT '0' COMMENT '删除标志（0代表存在 2代表删除）',
+    `create_by`     VARCHAR(64)    DEFAULT NULL COMMENT '创建者',
+    `create_time`   DATETIME       DEFAULT NULL COMMENT '创建时间',
+    `update_by`     VARCHAR(64)    DEFAULT NULL COMMENT '更新者',
+    `update_time`   DATETIME       DEFAULT NULL COMMENT '更新时间',
+    `remark`        VARCHAR(500)   DEFAULT NULL COMMENT '备注',
+    PRIMARY KEY (`order_id`),
+    UNIQUE KEY `idx_order_no` (`order_no`),
+    KEY `idx_user_id` (`user_id`),
+    KEY `idx_merchant_id` (`merchant_id`),
+    KEY `idx_pay_status` (`pay_status`)
+) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 COMMENT='订单表';

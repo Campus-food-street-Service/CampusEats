@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campuseats.business.shop.mapper.CeGoodsSalesMapper">
+
+    <update id="addSkuMonthlySales">
+        UPDATE ce_goods_sku sku
+        INNER JOIN (
+            SELECT sku_id, SUM(quantity) AS quantity
+            FROM ce_order_item
+            WHERE order_id = #{orderId}
+              AND sku_id IS NOT NULL
+            GROUP BY sku_id
+        ) item ON item.sku_id = sku.sku_id
+        SET sku.monthly_sales = sku.monthly_sales + item.quantity
+    </update>
+
+    <update id="addGoodsMonthlySales">
+        UPDATE ce_goods goods
+        INNER JOIN (
+            SELECT goods_id, SUM(quantity) AS quantity
+            FROM ce_order_item
+            WHERE order_id = #{orderId}
+              AND goods_id IS NOT NULL
+            GROUP BY goods_id
+        ) item ON item.goods_id = goods.goods_id
+        SET goods.monthly_sales = goods.monthly_sales + item.quantity
+    </update>
+
+</mapper>
